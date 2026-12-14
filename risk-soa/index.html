@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 27001 class: risk assessment and the SoA</title>
+<meta name="description" content="Self-paced class on ISO/IEC 27001 risk assessment, risk treatment and the Statement of Applicability, with a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#555555,#a8a8a8);--rule:light-dark(#d4d4d4,#333333);--red:light-dark(#C8102E,#ff4d63);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',Arial,sans-serif;overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:24px 18px 72px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:300;margin:10px 0 12px;letter-spacing:-.02em}h1 b{font-weight:700}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0 0 4px;font-weight:700}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:4px}
+.mono{font-family:'IBM Plex Mono',monospace}.c{font-family:'IBM Plex Mono',monospace;color:var(--red);white-space:nowrap}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
+.mod{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px}
+.num{font-family:'IBM Plex Mono',monospace;font-size:44px;line-height:1;font-weight:300;color:var(--red)}
+.note{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:16px 0}
+.note b:first-child{color:var(--red)}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:9px 12px 9px 0}
+thead th{border-bottom:2px solid var(--ink);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:400;color:var(--mute)}
+button{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button.pri{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+nav a span{font-family:'IBM Plex Mono',monospace;color:var(--red);margin-right:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--ink);margin:16px 0 8px}
+.flow div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.flow div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.flow b{display:block;font-size:15px;line-height:1.3}
+.flow .n{font-family:'IBM Plex Mono',monospace;font-size:28px;line-height:1;font-weight:300}
+.flow .g .n{color:var(--red);font-weight:600}
+.flow small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:4px}
+.flow .k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--red);margin-top:4px;display:block}
+.story{counter-reset:s;list-style:none;padding:0;margin:12px 0}.story li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid var(--rule)}.story li::before{content:counter(s);font-family:'IBM Plex Mono',monospace;font-size:26px;line-height:1;font-weight:300;color:var(--red)}.story b{display:block}
+#quiz .bar{height:4px;background:var(--rule);margin:14px 0 18px}#quiz .bar i{display:block;height:100%;background:var(--red);width:0}
+#q{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 14px}
+#opts{display:grid;gap:8px}
+#opts button{text-align:left;width:100%;border-color:var(--rule);padding:12px 14px}
+#opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}
+#opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through;opacity:1}
+#fb{margin-top:14px;padding:12px 0;border-top:1px solid var(--rule);display:none}
+#done{display:none}#done .big{font-family:'IBM Plex Mono',monospace;font-size:64px;line-height:1;font-weight:300;margin:10px 0}
+.fc{border-bottom:1px solid var(--rule);padding:14px 0}.fc p{margin:0;font-weight:600}.fc .ans{display:none;margin-top:10px}.fc .ans b{color:var(--red)}.fc button{margin-top:10px;min-height:40px;padding:8px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:12px}}
+@media(max-width:600px){.flow{grid-template-columns:1fr 1fr}.flow div,.flow div+div{border-left:0;padding-left:0;padding-right:10px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<div class="lbl" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:8px"><a href="../" style="color:var(--red);font-weight:600;text-decoration:none">← ISO 27001 classes</a><span>Class 6 · about 20 minutes</span></div>
+<h1>Risk assessment and <b>the SoA</b></h1>
+<p style="color:var(--mute);max-width:64ch">Criteria, scoring, the four treatments, the Statement of Applicability, and the four-part answer to the hardest audit question.</p>
+<nav aria-label="Modules"><a href="#m1"><span>1</span>Criteria</a><a href="#m2"><span>2</span>Assess</a><a href="#m3"><span>3</span>Treat</a><a href="#m4"><span>4</span>SoA</a><a href="#m5"><span>5</span>Hard question</a><a href="#quiz"><span>Q</span>Quiz</a></nav>
+<section class="mod" id="m1"><div class="num">1</div><h2>Set the rules before you score</h2><p>Clause 6.1.2 requires defined criteria first, so that repeated assessments give consistent, comparable results.</p><div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Example</th></tr></thead><tbody><tr><td>Likelihood scale</td><td>1 rare … 5 almost certain</td></tr><tr><td>Impact scale</td><td>1 minor … 5 severe, defined for confidentiality, integrity and availability</td></tr><tr><td>Risk score</td><td>Likelihood × impact</td></tr><tr><td>Acceptance criteria</td><td>Scores up to 6 may be accepted by the risk owner; 7 and above need treatment</td></tr></tbody></table></div><p>The 2022 edition does not require an asset-based method. Scenario-based assessment is acceptable if it is consistent.</p><div class="note"><b>Hold this:</b> if two people would score the same risk differently, the criteria need tightening.</div></section>
+<section class="mod" id="m2"><div class="num">2</div><h2>Identify, analyse, evaluate</h2><div class="flow"><div><span class="n">1</span><b>Identify</b><small>What could harm confidentiality, integrity or availability?</small></div><div><span class="n">2</span><b>Own</b><small>Name a risk owner for each</small></div><div><span class="n">3</span><b>Analyse</b><small>Likelihood × impact</small></div><div><span class="n">4</span><b>Evaluate</b><small>Compare with the acceptance criteria; prioritise</small></div></div><h3>Worked example</h3><div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>L</th><th>I</th><th>Score</th><th>Decision</th></tr></thead><tbody><tr><td>Source code exposed through over-broad repository access</td><td>3</td><td>4</td><td>12</td><td>Treat</td></tr><tr><td>Confidential data pasted into an unapproved AI tool</td><td>4</td><td>4</td><td>16</td><td>Treat</td></tr><tr><td>Office UPS fails during an outage</td><td>2</td><td>2</td><td>4</td><td>Accept (owner signs)</td></tr></tbody></table></div><div class="note"><b>Hold this:</b> the register needs an owner and a date on every row.</div></section>
+<section class="mod" id="m3"><div class="num">3</div><h2>Four ways to treat a risk</h2><div class="scroll"><table class="stack"><thead><tr><th>Option</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Modify</td><td>Add or improve controls</td><td>Branch protection, access reviews</td></tr><tr><td>Retain (accept)</td><td>Live with it, formally</td><td>Owner signs the low UPS risk</td></tr><tr><td>Avoid</td><td>Stop the activity</td><td>Ban personal AI accounts</td></tr><tr><td>Share</td><td>Transfer part of it</td><td>Cyber insurance; contract terms with a supplier</td></tr></tbody></table></div><div class="note"><b>Hold this:</b> acceptance is a decision with a signature, not a default.</div></section>
+<section class="mod" id="m4"><div class="num">4</div><h2>The Statement of Applicability</h2><p>Clause 6.1.3 d: one document covering all 93 Annex A controls.</p><div class="scroll"><table class="stack"><thead><tr><th>For each control</th><th>Why it matters</th></tr></thead><tbody><tr><td>Applicable or not</td><td>Shows the full catalogue was considered</td></tr><tr><td>Justification for inclusion</td><td>Links the control to a risk, law or contract</td></tr><tr><td>Whether implemented</td><td>Honest status; partial is allowed if stated</td></tr><tr><td>Justification for exclusion</td><td>Excluding without a reason is a finding</td></tr></tbody></table></div><p>Then the risk treatment plan: actions, owners, dates. Risk owners approve the plan and accept the residual risk (6.1.3 f).</p><div class="note"><b>Hold this:</b> the auditor often picks an excluded control and asks why. Have the reason ready.</div></section>
+<section class="mod" id="m5"><div class="num">5</div><h2>“This control is only partly in place. What protects you today?”</h2><ol class="story"><li><div><b>Admit</b>Yes, it is partly implemented; here is what is running and what is not.</div></li><li><div><b>Safeguard</b>Until scanning is live, every change has a peer review against a security checklist; here are three examples.</div></li><li><div><b>Plan</b>Owner, target date, progress so far.</div></li><li><div><b>Accept</b>The risk owner has signed acceptance of the residual risk until then.</div></li></ol><div class="note"><b>Hold this:</b> Admit, Safeguard, Plan, Accept. Four parts, every time.</div></section>
+
+<section class="mod" id="quiz">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>Quiz</h2><span class="lbl" id="meta"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="card"><p id="q"></p><div id="opts"></div><div id="fb"></div><div style="margin-top:16px"><button class="pri" id="next" disabled>Next</button></div></div>
+<div id="done"><div class="lbl">Score</div><div class="big" id="score"></div><p id="verdict"></p><p class="lbl" id="best"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="pri" id="retry">Retry missed only</button><button id="restart">Restart</button></div></div>
+</section>
+<section class="mod" id="recall"><h2>Free recall</h2><p style="color:var(--mute)">Say the answer out loud first, then reveal.</p><div id="cards"></div></section>
+<p class="lbl" style="margin-top:56px;border-top:1px solid var(--ink);padding-top:10px">ISO/IEC 27001:2022 · study notes, not legal or certification advice · Style: Apex Ledger · <a href="../">All classes</a></p>
+</main>
+<script>const Q=[["What must be defined before assessing risks?", ["Risk criteria, including acceptance criteria", "The audit date", "The SoA", "Training records"], "6.1.2 a."], ["Does ISO 27001:2022 require an asset-based method?", ["No; any consistent method", "Yes, always", "Only for cloud", "Only in year one"], "Scenario-based is acceptable."], ["Every risk needs…", ["A named risk owner", "A vendor", "A penalty", "An external audit"], "Owners are required."], ["Likelihood 4, impact 4 gives…", ["16", "8", "4", "44"], "Score = likelihood × impact."], ["Banning personal AI accounts is which treatment?", ["Avoid", "Retain", "Share", "Modify"], "Stopping the activity avoids the risk."], ["Cyber insurance is which treatment?", ["Share", "Avoid", "Retain", "Modify"], "Part of the risk is transferred."], ["How many controls must the SoA cover?", ["All 93 in Annex A", "Only the applicable ones", "37", "Only technical ones"], "All, with reasons."], ["Excluding a control without a reason is…", ["A likely finding", "Fine", "An OFI only", "Required"], "Exclusions need justification."], ["Who approves the treatment plan and accepts residual risk?", ["Risk owners", "The auditor", "The CEO only", "IT support"], "6.1.3 f."], ["The four-part answer to “partly in place”?", ["Admit, Safeguard, Plan, Accept", "Deny, Delay, Defer, Done", "Plan, Do, Check, Act", "None"], "Honest, protected, planned, signed."]];const R=[["What comes before scoring?", "<b>Criteria</b>: likelihood and impact scales, <b>acceptance criteria</b>"], ["Name the four treatment options.", "Modify · <b>retain</b> (accept) · avoid · share"], ["Four things the SoA records for each control.", "Applicable? · why included · <b>implemented?</b> · <b>why excluded</b>"], ["Who signs what at the end of 6.1.3?", "<b>Risk owners</b> approve the treatment plan and accept residual risk"], ["The four-part answer to “partly in place”.", "<b>Admit, Safeguard, Plan, Accept</b>"]];const KEY="iso-risk-soa-best";
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+let order=[],i=0,right=0,missed=[],answered=false,full=true;
+function start(list,f){full=f;order=shuffle(list);i=0;right=0;missed=[];$('done').style.display='none';$('card').style.display='block';show()}
+function show(){answered=false;const q=Q[order[i]];$('meta').textContent=`Question ${i+1} of ${order.length}`;$('prog').style.width=(i/order.length*100)+'%';$('q').textContent=q[0];
+const o=shuffle(q[1].map((t,k)=>({t,ok:k===0})));$('opts').innerHTML=o.map(x=>`<button data-ok="${x.ok?1:0}">${esc(x.t)}</button>`).join('');$('fb').style.display='none';$('next').disabled=true;$('next').textContent=i===order.length-1?'See score':'Next'}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=b.dataset.ok==='1';
+[...$('opts').children].forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok){b.classList.add('wrong');missed.push(order[i])}else right++;
+$('fb').style.display='block';$('fb').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'Correct.':'Not quite.'}</b> ${esc(Q[order[i]][2])}`;$('next').disabled=false;$('next').focus()});
+$('next').addEventListener('click',()=>{if(i<order.length-1){i++;show()}else finish()});
+function finish(){$('prog').style.width='100%';$('card').style.display='none';$('done').style.display='block';$('score').textContent=`${right}/${order.length}`;
+const p=right/order.length;$('verdict').textContent=p===1?'Clean run. Now do the free recall out loud.':p>=.8?'Nearly there. Retry the missed ones.':'Re-read the modules you missed, then retry.';
+let best=0;try{best=+localStorage.getItem(KEY)||0;if(full&&right>best){localStorage.setItem(KEY,right);best=right}}catch(e){}
+$('best').textContent=best?`Best full score on this device: ${best}/${Q.length}`:'';$('retry').disabled=missed.length===0;$('meta').textContent='Done'}
+$('retry').addEventListener('click',()=>start(missed,false));$('restart').addEventListener('click',()=>start(Q.map((_,k)=>k),true));
+$('cards').innerHTML=R.map((r,k)=>`<div class="fc"><p><span class="mono" style="color:var(--red)">${k+1}.</span> ${esc(r[0])}</p><div class="ans" id="a${k}">${r[1]}</div><button data-k="${k}" aria-expanded="false" aria-controls="a${k}">Reveal</button></div>`).join('');
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=$('a'+b.dataset.k);const open=a.style.display==='block';a.style.display=open?'none':'block';b.textContent=open?'Reveal':'Hide';b.setAttribute('aria-expanded',String(!open))});
+start(Q.map((_,k)=>k),true);
+}
+</script>
+</body>
+</html>

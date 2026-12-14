@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 27001 class: people and physical controls</title>
+<meta name="description" content="Self-paced class on ISO/IEC 27001:2022 Annex A.6 people controls and A.7 physical controls, with a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#555555,#a8a8a8);--rule:light-dark(#d4d4d4,#333333);--red:light-dark(#C8102E,#ff4d63);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',Arial,sans-serif;overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:24px 18px 72px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:300;margin:10px 0 12px;letter-spacing:-.02em}h1 b{font-weight:700}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0 0 4px;font-weight:700}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:4px}
+.mono{font-family:'IBM Plex Mono',monospace}.c{font-family:'IBM Plex Mono',monospace;color:var(--red);white-space:nowrap}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
+.mod{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px}
+.num{font-family:'IBM Plex Mono',monospace;font-size:44px;line-height:1;font-weight:300;color:var(--red)}
+.note{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:16px 0}
+.note b:first-child{color:var(--red)}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:9px 12px 9px 0}
+thead th{border-bottom:2px solid var(--ink);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:400;color:var(--mute)}
+button{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button.pri{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+nav a span{font-family:'IBM Plex Mono',monospace;color:var(--red);margin-right:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--ink);margin:16px 0 8px}
+.flow div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.flow div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.flow b{display:block;font-size:15px;line-height:1.3}
+.flow .n{font-family:'IBM Plex Mono',monospace;font-size:28px;line-height:1;font-weight:300}
+.flow .g .n{color:var(--red);font-weight:600}
+.flow small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:4px}
+.flow .k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--red);margin-top:4px;display:block}
+.story{counter-reset:s;list-style:none;padding:0;margin:12px 0}.story li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid var(--rule)}.story li::before{content:counter(s);font-family:'IBM Plex Mono',monospace;font-size:26px;line-height:1;font-weight:300;color:var(--red)}.story b{display:block}
+#quiz .bar{height:4px;background:var(--rule);margin:14px 0 18px}#quiz .bar i{display:block;height:100%;background:var(--red);width:0}
+#q{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 14px}
+#opts{display:grid;gap:8px}
+#opts button{text-align:left;width:100%;border-color:var(--rule);padding:12px 14px}
+#opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}
+#opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through;opacity:1}
+#fb{margin-top:14px;padding:12px 0;border-top:1px solid var(--rule);display:none}
+#done{display:none}#done .big{font-family:'IBM Plex Mono',monospace;font-size:64px;line-height:1;font-weight:300;margin:10px 0}
+.fc{border-bottom:1px solid var(--rule);padding:14px 0}.fc p{margin:0;font-weight:600}.fc .ans{display:none;margin-top:10px}.fc .ans b{color:var(--red)}.fc button{margin-top:10px;min-height:40px;padding:8px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:12px}}
+@media(max-width:600px){.flow{grid-template-columns:1fr 1fr}.flow div,.flow div+div{border-left:0;padding-left:0;padding-right:10px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<div class="lbl" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:8px"><a href="../" style="color:var(--red);font-weight:600;text-decoration:none">← ISO 27001 classes</a><span>Class 4 · about 25 minutes</span></div>
+<h1>People and <b>physical controls</b></h1>
+<p style="color:var(--mute);max-width:64ch">Annex A.6 and A.7: the joiner, mover and leaver, the office in rings, and how a remote auditor tests them.</p>
+<nav aria-label="Modules"><a href="#m1"><span>1</span>People</a><a href="#m2"><span>2</span>Lifecycle</a><a href="#m3"><span>3</span>Physical</a><a href="#m4"><span>4</span>Remote audit</a><a href="#quiz"><span>Q</span>Quiz</a></nav>
+<section class="mod" id="m1"><div class="num">1</div><h2>People controls · A.6 (8 controls)</h2><p>A.6 follows a person from before hiring to after they leave. Most of the evidence sits with HR.</p><div class="flow"><div><span class="n">6.1</span><b>Screening</b><small>Background checks before joining, in proportion to the role</small></div><div><span class="n">6.2</span><b>Terms</b><small>Security duties in the employment contract</small></div><div><span class="n">6.3</span><b>Training</b><small>Awareness, education and training, kept up</small></div><div><span class="n">6.4</span><b>Discipline</b><small>A formal process for breaches</small></div><div><span class="n">6.5</span><b>Leaving or moving</b><small>Duties that continue after leaving; changes handled</small></div><div><span class="n">6.6</span><b>NDAs</b><small>Confidentiality agreements, reviewed</small></div><div><span class="n">6.7</span><b>Remote work</b><small>Rules and protection for working away from the office</small></div><div><span class="n">6.8</span><b>Reporting</b><small>Everyone knows how to report a security event</small></div></div><div class="note"><b>Hold this:</b> screening completed after the start date is one of the most common findings.</div></section>
+<section class="mod" id="m2"><div class="num">2</div><h2>Joiner, mover, leaver</h2><p>The auditor samples people and follows their records end to end. These controls from A.5 travel with A.6:</p><div class="flow"><div><span class="n">J</span><b>Joiner</b><small>Screening (6.1) → signed terms and NDA (6.2, 6.6) → induction training (6.3) → access granted on approval</small><span class="k">A.5.16 · A.5.18</span></div><div class="g"><span class="n">M</span><b>Mover</b><small>New access approved; old access removed; role training</small><span class="k">A.5.18 · A.6.5</span></div><div><span class="n">L</span><b>Leaver</b><small>Access removed on the last day; assets returned; ongoing duties reminded</small><span class="k">A.5.11 · A.5.18 · A.6.5</span></div></div><ol class="story"><li><div><b>The sample</b>The auditor picks five October joiners, three movers and five leavers.</div></li><li><div><b>Joiner check</b>Background check dated before the start date? Contract and NDA signed? Training done within the set period?</div></li><li><div><b>Mover check</b>An engineer moved from client work to the AI team: was client-project access removed and repository access approved?</div></li><li><div><b>Leaver check</b>Ticket timestamps show access removed the same day; laptop return logged.</div></li></ol><div class="note"><b>Hold this:</b> the mover is the case most organisations miss: old access quietly stays.</div></section>
+<section class="mod" id="m3"><div class="num">3</div><h2>Physical controls · A.7 (14 controls)</h2><p>Think in rings, from the building edge inward, then everything that leaves the building.</p><div class="scroll"><table class="stack"><thead><tr><th>Ring</th><th>Controls</th><th>What the auditor looks for</th></tr></thead><tbody><tr><td>Perimeter</td><td>7.1 perimeters</td><td>Building security, reception, defined boundary</td></tr><tr><td>Entry and offices</td><td>7.2 entry · 7.3 offices · 7.4 monitoring</td><td>Badge access, visitor log, CCTV and its retention</td></tr><tr><td>Secure areas</td><td>7.6 working in secure areas</td><td>Server or network room access list, reviewed</td></tr><tr><td>Equipment</td><td>7.5 environmental threats · 7.8 siting · 7.11 utilities · 7.12 cabling · 7.13 maintenance</td><td>UPS, fire, cooling, maintenance records</td></tr><tr><td>Desks</td><td>7.7 clear desk and clear screen</td><td>No papers left out; screens locked</td></tr><tr><td>Beyond the building</td><td>7.9 off-premises assets · 7.10 storage media · 7.14 disposal</td><td>Laptop rules; USB rules; wipe certificates per device</td></tr></tbody></table></div><div class="note"><b>Hold this:</b> 7.4 physical security monitoring is new in the 2022 edition; expect a question on CCTV.</div></section>
+<section class="mod" id="m4"><div class="num">4</div><h2>How a remote auditor tests A.7</h2><ul><li>A floor plan with zones marked.</li><li>The server-room access list and the date it was last reviewed.</li><li>A visitor-log sample and CCTV retention period.</li><li>UPS, fire and cooling maintenance records.</li><li>Data-wipe certificates matched to asset serial numbers.</li><li>Sometimes a live video walk-through: have someone on site.</li></ul><div class="note"><b>Hold this:</b> one missing wipe certificate is a typical minor finding. Check them before the audit.</div></section>
+
+<section class="mod" id="quiz">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>Quiz</h2><span class="lbl" id="meta"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="card"><p id="q"></p><div id="opts"></div><div id="fb"></div><div style="margin-top:16px"><button class="pri" id="next" disabled>Next</button></div></div>
+<div id="done"><div class="lbl">Score</div><div class="big" id="score"></div><p id="verdict"></p><p class="lbl" id="best"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="pri" id="retry">Retry missed only</button><button id="restart">Restart</button></div></div>
+</section>
+<section class="mod" id="recall"><h2>Free recall</h2><p style="color:var(--mute)">Say the answer out loud first, then reveal.</p><div id="cards"></div></section>
+<p class="lbl" style="margin-top:56px;border-top:1px solid var(--ink);padding-top:10px">ISO/IEC 27001:2022 · study notes, not legal or certification advice · Style: Apex Ledger · <a href="../">All classes</a></p>
+</main>
+<script>const Q=[["How many people controls are in A.6?", ["8", "14", "37", "34"], "A.6 has eight."], ["When must screening be done?", ["Before the person joins, in proportion to the role", "Within a year of joining", "Only for managers", "Never for contractors"], "6.1 Screening."], ["Which control covers security duties that continue after someone leaves?", ["A.6.5", "A.6.1", "A.7.7", "A.6.8"], "Responsibilities after termination or change of employment."], ["Which control covers reporting security events?", ["A.6.8", "A.6.4", "A.7.4", "A.6.2"], "Information security event reporting."], ["Which case is most often missed in access management?", ["The mover", "The joiner", "The visitor", "The auditor"], "Old access stays when people change roles."], ["Leaver access removal is mainly which control?", ["A.5.18 Access rights", "A.7.10 Storage media", "A.6.7 Remote working", "A.7.12 Cabling"], "Access rights: grant, review, remove."], ["How many physical controls are in A.7?", ["14", "8", "37", "10"], "A.7 has fourteen."], ["Which A.7 control is new in 2022?", ["7.4 Physical security monitoring", "7.7 Clear desk", "7.1 Perimeters", "7.14 Disposal"], "Monitoring, such as CCTV."], ["What proves secure disposal of old laptops?", ["Wipe certificates matched to serial numbers", "A purchase order", "A photo of the office", "The asset tag only"], "7.14 Secure disposal or re-use."], ["Unlocked screens in an empty office breach…", ["7.7 Clear desk and clear screen", "7.11 Utilities", "6.4 Discipline", "7.12 Cabling"], "Clear desk and clear screen."], ["Rules for laptops used at home fall under…", ["6.7 Remote working and 7.9 off-premises assets", "7.1 Perimeters only", "6.1 Screening", "7.13 Maintenance"], "People and physical controls together."]];const R=[["Name the eight A.6 controls.", "Screening · terms · training · discipline · <b>leaving or moving</b> · NDAs · remote work · <b>event reporting</b>"], ["Walk a joiner through the controls.", "Screening <b>before start</b> → contract and NDA → induction training → access on approval"], ["What does the auditor check for a mover?", "<b>Old access removed</b>, new access approved, role training done"], ["Name the physical rings.", "Perimeter → entry and offices → secure areas → equipment → desks → <b>beyond the building</b>"], ["Which A.7 control is new in 2022?", "<b>7.4</b> physical security monitoring"], ["Five items for a remote A.7 evidence pack.", "Floor plan · server-room list · visitor log and CCTV retention · maintenance records · <b>wipe certificates</b>"]];const KEY="iso-people-physical-best";
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+let order=[],i=0,right=0,missed=[],answered=false,full=true;
+function start(list,f){full=f;order=shuffle(list);i=0;right=0;missed=[];$('done').style.display='none';$('card').style.display='block';show()}
+function show(){answered=false;const q=Q[order[i]];$('meta').textContent=`Question ${i+1} of ${order.length}`;$('prog').style.width=(i/order.length*100)+'%';$('q').textContent=q[0];
+const o=shuffle(q[1].map((t,k)=>({t,ok:k===0})));$('opts').innerHTML=o.map(x=>`<button data-ok="${x.ok?1:0}">${esc(x.t)}</button>`).join('');$('fb').style.display='none';$('next').disabled=true;$('next').textContent=i===order.length-1?'See score':'Next'}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=b.dataset.ok==='1';
+[...$('opts').children].forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok){b.classList.add('wrong');missed.push(order[i])}else right++;
+$('fb').style.display='block';$('fb').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'Correct.':'Not quite.'}</b> ${esc(Q[order[i]][2])}`;$('next').disabled=false;$('next').focus()});
+$('next').addEventListener('click',()=>{if(i<order.length-1){i++;show()}else finish()});
+function finish(){$('prog').style.width='100%';$('card').style.display='none';$('done').style.display='block';$('score').textContent=`${right}/${order.length}`;
+const p=right/order.length;$('verdict').textContent=p===1?'Clean run. Now do the free recall out loud.':p>=.8?'Nearly there. Retry the missed ones.':'Re-read the modules you missed, then retry.';
+let best=0;try{best=+localStorage.getItem(KEY)||0;if(full&&right>best){localStorage.setItem(KEY,right);best=right}}catch(e){}
+$('best').textContent=best?`Best full score on this device: ${best}/${Q.length}`:'';$('retry').disabled=missed.length===0;$('meta').textContent='Done'}
+$('retry').addEventListener('click',()=>start(missed,false));$('restart').addEventListener('click',()=>start(Q.map((_,k)=>k),true));
+$('cards').innerHTML=R.map((r,k)=>`<div class="fc"><p><span class="mono" style="color:var(--red)">${k+1}.</span> ${esc(r[0])}</p><div class="ans" id="a${k}">${r[1]}</div><button data-k="${k}" aria-expanded="false" aria-controls="a${k}">Reveal</button></div>`).join('');
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=$('a'+b.dataset.k);const open=a.style.display==='block';a.style.display=open?'none':'block';b.textContent=open?'Reveal':'Hide';b.setAttribute('aria-expanded',String(!open))});
+start(Q.map((_,k)=>k),true);
+}
+</script>
+</body>
+</html>

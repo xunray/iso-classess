@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 27001 class: secure development for non-developers</title>
+<meta name="description" content="Self-paced class on ISO/IEC 27001:2022 secure development controls (A.8.4, A.8.25–A.8.33) for non-developers, with a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#555555,#a8a8a8);--rule:light-dark(#d4d4d4,#333333);--red:light-dark(#C8102E,#ff4d63);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans',Arial,sans-serif;overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:24px 18px 72px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:300;margin:10px 0 12px;letter-spacing:-.02em}h1 b{font-weight:700}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0 0 4px;font-weight:700}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:4px}
+.mono{font-family:'IBM Plex Mono',monospace}.c{font-family:'IBM Plex Mono',monospace;color:var(--red);white-space:nowrap}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)}
+.mod{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px}
+.num{font-family:'IBM Plex Mono',monospace;font-size:44px;line-height:1;font-weight:300;color:var(--red)}
+.note{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin:16px 0}
+.note b:first-child{color:var(--red)}
+.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:9px 12px 9px 0}
+thead th{border-bottom:2px solid var(--ink);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:400;color:var(--mute)}
+button{font:inherit;font-size:16px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button.pri{background:var(--ink);color:var(--bg)}button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+nav a span{font-family:'IBM Plex Mono',monospace;color:var(--red);margin-right:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--ink);margin:16px 0 8px}
+.flow div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.flow div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.flow b{display:block;font-size:15px;line-height:1.3}
+.flow .n{font-family:'IBM Plex Mono',monospace;font-size:28px;line-height:1;font-weight:300}
+.flow .g .n{color:var(--red);font-weight:600}
+.flow small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:4px}
+.flow .k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--red);margin-top:4px;display:block}
+.story{counter-reset:s;list-style:none;padding:0;margin:12px 0}.story li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid var(--rule)}.story li::before{content:counter(s);font-family:'IBM Plex Mono',monospace;font-size:26px;line-height:1;font-weight:300;color:var(--red)}.story b{display:block}
+#quiz .bar{height:4px;background:var(--rule);margin:14px 0 18px}#quiz .bar i{display:block;height:100%;background:var(--red);width:0}
+#q{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 14px}
+#opts{display:grid;gap:8px}
+#opts button{text-align:left;width:100%;border-color:var(--rule);padding:12px 14px}
+#opts button.right{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}
+#opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through;opacity:1}
+#fb{margin-top:14px;padding:12px 0;border-top:1px solid var(--rule);display:none}
+#done{display:none}#done .big{font-family:'IBM Plex Mono',monospace;font-size:64px;line-height:1;font-weight:300;margin:10px 0}
+.fc{border-bottom:1px solid var(--rule);padding:14px 0}.fc p{margin:0;font-weight:600}.fc .ans{display:none;margin-top:10px}.fc .ans b{color:var(--red)}.fc button{margin-top:10px;min-height:40px;padding:8px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:12px}}
+@media(max-width:600px){.flow{grid-template-columns:1fr 1fr}.flow div,.flow div+div{border-left:0;padding-left:0;padding-right:10px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<div class="lbl" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:8px"><a href="../" style="color:var(--red);font-weight:600;text-decoration:none">← ISO 27001 classes</a><span>Class 5 · about 25 minutes</span></div>
+<h1>Secure development, <b>for non-developers</b></h1>
+<p style="color:var(--mute);max-width:64ch">Which A.8 control covers which stage of building software, and the questions that expose a weak answer.</p>
+<nav aria-label="Modules"><a href="#m1"><span>1</span>The controls</a><a href="#m2"><span>2</span>Ask</a><a href="#m3"><span>3</span>AI apps</a><a href="#m4"><span>4</span>Gaps</a><a href="#quiz"><span>Q</span>Quiz</a></nav>
+<section class="mod" id="m1"><div class="num">1</div><h2>Secure development in one map</h2><p>You don't need to code. You need to know which control covers which stage, and what good evidence looks like.</p><div class="flow"><div><span class="n">8.26</span><b>Requirements</b><small>Security requirements set before build</small></div><div><span class="n">8.27</span><b>Design</b><small>Secure architecture and engineering principles</small></div><div><span class="n">8.28</span><b>Build</b><small>Secure coding; code review</small></div><div class="g"><span class="n">8.4</span><b>Code access</b><small>Who can read, change and administer source code</small></div><div><span class="n">8.29</span><b>Test</b><small>Security testing in development and acceptance</small></div><div><span class="n">8.31</span><b>Environments</b><small>Development, test and production separated</small></div><div><span class="n">8.32</span><b>Release</b><small>Change management</small></div></div><p>Around them: <span class='c'>A.8.25</span> secure development life cycle (the umbrella rule that this whole flow is defined and followed), <span class='c'>A.8.30</span> outsourced development, <span class='c'>A.8.33</span> test information.</p><div class="note"><b>Hold this:</b> A.8.25 is the umbrella. If the life cycle isn't written down and followed, every other development control is weaker.</div></section>
+<section class="mod" id="m2"><div class="num">2</div><h2>Questions that expose a weak answer</h2><div class="scroll"><table class="stack"><thead><tr><th>Control</th><th>Ask</th><th>Strong answer shows</th></tr></thead><tbody><tr><td class="c">8.4</td><td>Who can push to the main branch, and who approved that?</td><td>An access matrix, approvals, branch protection, a recent access review</td></tr><tr><td class="c">8.25</td><td>Show me the life cycle on a real application.</td><td>A written procedure and one project walked through it, with records</td></tr><tr><td class="c">8.26</td><td>Where were this app's security requirements written, and who approved them?</td><td>A requirements document signed before build, traced to tests</td></tr><tr><td class="c">8.28</td><td>How is AI-generated code reviewed?</td><td>The same peer review and scanning as any code, with records</td></tr><tr><td class="c">8.29</td><td>What security tests ran before go-live?</td><td>Test results, defects found and fixed, security sign-off</td></tr><tr><td class="c">8.31</td><td>Can developers change production?</td><td>No; separate environments and credentials, with exceptions logged</td></tr><tr><td class="c">8.32</td><td>Show me one change from request to release.</td><td>Ticket, risk check, approval, test, deployment record</td></tr><tr><td class="c">8.33</td><td>Is real personal data used in testing?</td><td>No, or masked and approved, then deleted</td></tr></tbody></table></div><div class="note"><b>Hold this:</b> ask for one real example. A procedure alone is not evidence.</div></section>
+<section class="mod" id="m3"><div class="num">3</div><h2>Walkthrough: an AI assistant built on a low-code platform</h2><ol class="story"><li><div><b>Requirements · 8.26</b>Show only documents the user can already open; no personal data in sources; sign-in with MFA; resist prompt injection.</div></li><li><div><b>Access · 8.2 · 8.4</b>Only two named makers can edit or publish the agent.</div></li><li><div><b>Permissions · 8.3</b>Answers respect the underlying document permissions.</div></li><li><div><b>Testing · 8.29</b>Tested as an ordinary user for over-sharing and prompt injection; results recorded.</div></li><li><div><b>Data · 8.12</b>Data-loss prevention rules on connectors.</div></li><li><div><b>Change · 8.32</b>Changes to instructions, models or knowledge sources go through change control.</div></li><li><div><b>Environments · 8.31</b>Built and tested separately from the live version.</div></li></ol><div class="note"><b>Hold this:</b> AI coding tools alone do not make development “outsourced” (A.8.30). It's the people writing code under contract that counts.</div></section>
+<section class="mod" id="m4"><div class="num">4</div><h2>When development controls are only partly in place</h2><ul><li>Name what is in place and what is not, control by control.</li><li>For each gap: the interim safeguard (for example, manual code review with a checklist until scanning is live).</li><li>The owner and the target date.</li><li>The risk owner's signed acceptance of the residual risk.</li></ul><div class="note"><b>Hold this:</b> honesty plus a credible plan is defensible. Claiming a control that isn't running is not.</div></section>
+
+<section class="mod" id="quiz">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>Quiz</h2><span class="lbl" id="meta"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="card"><p id="q"></p><div id="opts"></div><div id="fb"></div><div style="margin-top:16px"><button class="pri" id="next" disabled>Next</button></div></div>
+<div id="done"><div class="lbl">Score</div><div class="big" id="score"></div><p id="verdict"></p><p class="lbl" id="best"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="pri" id="retry">Retry missed only</button><button id="restart">Restart</button></div></div>
+</section>
+<section class="mod" id="recall"><h2>Free recall</h2><p style="color:var(--mute)">Say the answer out loud first, then reveal.</p><div id="cards"></div></section>
+<p class="lbl" style="margin-top:56px;border-top:1px solid var(--ink);padding-top:10px">ISO/IEC 27001:2022 · study notes, not legal or certification advice · Style: Apex Ledger · <a href="../">All classes</a></p>
+</main>
+<script>const Q=[["Which control is the umbrella for secure development?", ["A.8.25 Secure development life cycle", "A.8.4", "A.8.32", "A.7.7"], "8.25 requires the life cycle to be defined and followed."], ["Security requirements defined before build fall under…", ["A.8.26", "A.8.29", "A.8.31", "A.6.3"], "Application security requirements."], ["Who can push to the main branch is a question about…", ["A.8.4 Access to source code", "A.8.33", "A.8.30", "A.7.2"], "Access to source code."], ["Separating development, test and production is…", ["A.8.31", "A.8.27", "A.8.25", "A.5.23"], "Separation of environments."], ["Security tests before go-live fall under…", ["A.8.29", "A.8.26", "A.8.4", "A.6.8"], "Security testing in development and acceptance."], ["How should AI-generated code be treated?", ["Same review and scanning as any code", "Trusted without review", "Banned by ISO 27001", "Only reviewed by the AI"], "A.8.28 applies to all code."], ["Does using an AI coding tool make development outsourced (A.8.30)?", ["No, not by itself", "Yes, always", "Only for open-source", "Only in the cloud"], "Outsourcing is about external parties developing under contract."], ["Real personal data used in testing relates to…", ["A.8.33 Test information", "A.8.31", "A.7.10", "A.5.1"], "Protect, approve and delete test data."], ["Best evidence for A.8.32?", ["One change traced from request to release", "A change policy only", "A meeting invite", "A slide"], "Show a real change."], ["A control is not yet running. Best stance?", ["Show the interim safeguard, owner, date and signed risk acceptance", "Say it is done", "Leave it out", "Blame the vendor"], "Honesty plus a credible plan."]];const R=[["Map the stages to controls.", "Requirements <b>8.26</b> · design <b>8.27</b> · build <b>8.28</b> · code access <b>8.4</b> · test <b>8.29</b> · environments <b>8.31</b> · release <b>8.32</b>"], ["What is A.8.25?", "The <b>umbrella</b>: a defined secure development life cycle, followed"], ["Three questions that expose weak development answers.", "Who can push to main? · Show requirements signed before build · Can developers change production?"], ["How is AI-generated code controlled?", "<b>Same peer review and scanning</b> as any code, plus an IP check"], ["Four things to show for a partly implemented control.", "What is in place · <b>interim safeguard</b> · owner and date · <b>signed risk acceptance</b>"]];const KEY="iso-secure-development-best";
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+let order=[],i=0,right=0,missed=[],answered=false,full=true;
+function start(list,f){full=f;order=shuffle(list);i=0;right=0;missed=[];$('done').style.display='none';$('card').style.display='block';show()}
+function show(){answered=false;const q=Q[order[i]];$('meta').textContent=`Question ${i+1} of ${order.length}`;$('prog').style.width=(i/order.length*100)+'%';$('q').textContent=q[0];
+const o=shuffle(q[1].map((t,k)=>({t,ok:k===0})));$('opts').innerHTML=o.map(x=>`<button data-ok="${x.ok?1:0}">${esc(x.t)}</button>`).join('');$('fb').style.display='none';$('next').disabled=true;$('next').textContent=i===order.length-1?'See score':'Next'}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=b.dataset.ok==='1';
+[...$('opts').children].forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('right')});if(!ok){b.classList.add('wrong');missed.push(order[i])}else right++;
+$('fb').style.display='block';$('fb').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'Correct.':'Not quite.'}</b> ${esc(Q[order[i]][2])}`;$('next').disabled=false;$('next').focus()});
+$('next').addEventListener('click',()=>{if(i<order.length-1){i++;show()}else finish()});
+function finish(){$('prog').style.width='100%';$('card').style.display='none';$('done').style.display='block';$('score').textContent=`${right}/${order.length}`;
+const p=right/order.length;$('verdict').textContent=p===1?'Clean run. Now do the free recall out loud.':p>=.8?'Nearly there. Retry the missed ones.':'Re-read the modules you missed, then retry.';
+let best=0;try{best=+localStorage.getItem(KEY)||0;if(full&&right>best){localStorage.setItem(KEY,right);best=right}}catch(e){}
+$('best').textContent=best?`Best full score on this device: ${best}/${Q.length}`:'';$('retry').disabled=missed.length===0;$('meta').textContent='Done'}
+$('retry').addEventListener('click',()=>start(missed,false));$('restart').addEventListener('click',()=>start(Q.map((_,k)=>k),true));
+$('cards').innerHTML=R.map((r,k)=>`<div class="fc"><p><span class="mono" style="color:var(--red)">${k+1}.</span> ${esc(r[0])}</p><div class="ans" id="a${k}">${r[1]}</div><button data-k="${k}" aria-expanded="false" aria-controls="a${k}">Reveal</button></div>`).join('');
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=$('a'+b.dataset.k);const open=a.style.display==='block';a.style.display=open?'none':'block';b.textContent=open?'Reveal':'Hide';b.setAttribute('aria-expanded',String(!open))});
+start(Q.map((_,k)=>k),true);
+}
+</script>
+</body>
+</html>
